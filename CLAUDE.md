@@ -9,7 +9,10 @@ it never recommends treatment. Everything runs on real open data (PhysioNet, ODb
 - eICU-CRD Demo 2.0.1: 229 vasopressor stays, 97 hospitals. Training plus 5-fold CV grouped by hospital.
 - MIMIC-IV Demo 2.2: 48 stays. External test only. Never used for training, tuning or threshold choice.
 
-Published platform (private until shared): https://claude.ai/artifact/8gbLr39uH6m3M7NaZJu5VW
+Public site (GitHub Pages, served from `docs/` on main): https://ghad-25.github.io/perfusionguard-ai/
+Repository: https://github.com/ghad-25/perfusionguard-ai
+claude.ai artifact version (has the AI note): https://claude.ai/artifact/8gbLr39uH6m3M7NaZJu5VW
+After changing the web app: `npm run build` in `web/`, then replace `docs/` with `web/dist/` (keep `docs/.nojekyll`).
 
 ## Layout
 - `contract/types.ts`: the JSON data contract between the pipeline and the web app. `contract/RULES.md`: the transparent rules.
