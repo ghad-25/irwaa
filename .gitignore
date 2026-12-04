@@ -1,0 +1,14 @@
+node_modules/
+web/dist/
+web/public/data/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+data/eicu/*
+data/miiv/*
+!data/eicu/PUT_PHYSIONET_DATA_HERE.txt
+!data/miiv/PUT_PHYSIONET_DATA_HERE.txt
+work/*.pkl
+work/models/
+work/bak_*/
+.DS_Store

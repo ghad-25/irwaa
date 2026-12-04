@@ -1,0 +1,78 @@
+{
+ "eICU": {
+  "hoursMapOk": 5667,
+  "discordantHours": 360,
+  "escRateDiscordant": 0.144,
+  "escRateNot": 0.104,
+  "relativeRisk": 1.39,
+  "rrCI": [
+   0.87,
+   2.06
+  ]
+ },
+ "MIMIC": {
+  "hoursMapOk": 1409,
+  "discordantHours": 134,
+  "escRateDiscordant": 0.075,
+  "escRateNot": 0.082,
+  "relativeRisk": 0.91,
+  "rrCI": [
+   0.27,
+   1.81
+  ]
+ },
+ "pressureCost": {
+  "nPatients": 277,
+  "tertiles": [
+   {
+    "tertile": "low",
+    "n": 93,
+    "mortality": 0.376,
+    "medianMap": 69.0,
+    "ratioRange": [
+     27.0,
+     233.0
+    ]
+   },
+   {
+    "tertile": "mid",
+    "n": 92,
+    "mortality": 0.141,
+    "medianMap": 72.0,
+    "ratioRange": [
+     235.0,
+     684.0
+    ]
+   },
+   {
+    "tertile": "high",
+    "n": 92,
+    "mortality": 0.087,
+    "medianMap": 72.2,
+    "ratioRange": [
+     690.0,
+     13793.0
+    ]
+   }
+  ]
+ },
+ "mapAlone": {
+  "tertiles": [
+   {
+    "tertile": "low",
+    "n": 100,
+    "mortality": 0.31
+   },
+   {
+    "tertile": "mid",
+    "n": 89,
+    "mortality": 0.146
+   },
+   {
+    "tertile": "high",
+    "n": 88,
+    "mortality": 0.136
+   }
+  ]
+ }
+}
