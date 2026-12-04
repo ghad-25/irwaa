@@ -121,12 +121,30 @@ function ModelBody({ m, model }: { m: Metrics; model: ModelFile | null }) {
     <div className="stack">
       <div className="page-head">
         <div>
-          <h1>{tr('AI performance', 'أداء نموذج الذكاء الاصطناعي')}</h1>
+          <h1>{tr('Model card & evidence', 'بطاقة النموذج والأدلة')}</h1>
+          <p className="small muted">{tr('Transparency section: what the model is for, what it was trained and tested on, how well it performs, and where it should not be trusted.', 'قسم الشفافية: لأي غرض صُمّم النموذج، وعلى أي بيانات دُرّب واختُبر، وما مستوى أدائه، ومتى لا يُعتمد عليه.')}</p>
           <p>
             <b>{tr('Target', 'الهدف المتنبأ به')}:</b> <span dir="ltr" lang="en">{m.target}</span>
           </p>
         </div>
       </div>
+
+      <Card title={tr('Intended use', 'الاستخدام المقصود')}>
+        <div className="card-b">
+          <dl className="model-card">
+            <dt>{tr('Purpose', 'الغرض')}</dt>
+            <dd>{tr(`Flags adult ICU patients on vasopressors who may need clinical re-assessment, by estimating the risk of vasopressor escalation within the next ${m.horizonHours} hours and explaining what drives it.`, `تنبيه الفريق إلى مرضى العناية المركزة البالغين على الرافعات الوعائية الذين قد يحتاجون إعادة تقييم، بتقدير خطر تصعيد الرافعات خلال الـ${m.horizonHours} ساعات القادمة وشرح أسبابه.`)}</dd>
+            <dt>{tr('Users', 'المستخدمون')}</dt>
+            <dd>{tr('ICU and tele-ICU clinicians, as a prompt for re-assessment alongside their own judgement.', 'أطباء وممرضو العناية المركزة والعناية عن بُعد، كتنبيه لإعادة التقييم إلى جانب حكمهم السريري.')}</dd>
+            <dt>{tr('Not for', 'ليس مخصصًا لـ')}</dt>
+            <dd>{tr('Treatment or dosing decisions, diagnosis, children, or patients not on vasopressors. It does not recommend any therapy.', 'قرارات العلاج أو الجرعات، أو التشخيص، أو الأطفال، أو المرضى غير الموضوعين على الرافعات. ولا يوصي بأي علاج.')}</dd>
+            <dt>{tr('Training & testing data', 'بيانات التدريب والاختبار')}</dt>
+            <dd>{tr(`eICU-CRD Demo: trained and cross-validated (grouped by hospital) on the ${m.internal.nPatients} patients from ${m.internal.nHospitals} US hospitals who had eligible hours (${m.internal.nHours.toLocaleString('en')} patient-hours on vasopressors). MIMIC-IV Demo: ${m.external?.nPatients ?? '—'} patients, external test only.`, `eICU-CRD Demo: دُرّب وتُحقق منه (تحقق متقاطع مجمّع حسب المستشفى) على ${m.internal.nPatients} مريضًا لديهم ساعات مؤهلة من ${m.internal.nHospitals} مستشفى أمريكيًا (${m.internal.nHours.toLocaleString('en')} ساعة-مريض على الرافعات). MIMIC-IV Demo: ${m.external?.nPatients ?? '—'} مريضًا للاختبار الخارجي فقط.`)}</dd>
+            <dt>{tr('Status', 'الحالة')}</dt>
+            <dd>{tr('Research prototype. Not validated or calibrated on Saudi data; not a medical device.', 'نموذج بحثي أولي. غير مُتحقق منه وغير مُعاير على بيانات سعودية، وليس جهازًا طبيًا.')}</dd>
+          </dl>
+        </div>
+      </Card>
 
       <div className="notice warn" role="note">
         <div>

@@ -78,13 +78,20 @@ export default function App() {
       ? cohortState.data.patients.find((p) => slugOf(p.id) === lastPatient)?.id ?? null
       : null;
 
-  const nav: { key: Route['name']; href: string; icon: string; label: string }[] = [
+  type NavItem = { key: Route['name']; href: string; icon: string; label: string };
+  const clinicalNav: NavItem[] = [
     { key: 'ward', href: '#ward', icon: 'ward', label: tr('Tele-ICU board', 'لوحة متابعة العناية المركزة') },
     ...(lastPatient ? [{ key: 'patient' as const, href: `#patient-${lastPatient}`, icon: 'patient', label: lastPatientId ?? tr('Patient', 'المريض') }] : []),
     { key: 'new', href: '#new', icon: 'plus', label: tr('Add patient', 'إضافة مريض') },
-    { key: 'model', href: '#model', icon: 'model', label: tr('AI performance', 'أداء النموذج') },
     { key: 'crt', href: '#crt', icon: 'crt', label: tr('CRT measurement', 'قياس زمن امتلاء الشعيرات') },
+  ];
+  const evidenceNav: NavItem[] = [
+    { key: 'model', href: '#model', icon: 'model', label: tr('Model card & evidence', 'بطاقة النموذج والأدلة') },
     { key: 'method', href: '#method', icon: 'method', label: tr('Methods & data', 'المنهجية والبيانات') },
+  ];
+  const navGroups: { id: string; title: string; items: NavItem[] }[] = [
+    { id: 'clinical', title: tr('Clinical work', 'العمل السريري'), items: clinicalNav },
+    { id: 'evidence', title: tr('Transparency & evidence', 'الشفافية والأدلة'), items: evidenceNav },
   ];
 
   return (
@@ -126,11 +133,19 @@ export default function App() {
           <div className="shell">
             <aside className="sidenav">
               <nav aria-label={tr('Main', 'التنقل الرئيسي')}>
-                {nav.map((n) => (
-                  <a key={n.key} className="navlink" href={n.href} aria-current={route.name === n.key ? 'page' : undefined}>
-                    <Icon name={n.icon} />
-                    <span>{n.label}</span>
-                  </a>
+                {navGroups.map((g, gi) => (
+                  <div key={g.id} className={`nav-group nav-group-${g.id}`} role="group" aria-labelledby={`nav-h-${g.id}`}>
+                    {gi > 0 && <div className="nav-sep" />}
+                    <div className="nav-h" id={`nav-h-${g.id}`}>
+                      {g.title}
+                    </div>
+                    {g.items.map((n) => (
+                      <a key={n.key} className="navlink" href={n.href} aria-current={route.name === n.key ? 'page' : undefined}>
+                        <Icon name={n.icon} />
+                        <span>{n.label}</span>
+                      </a>
+                    ))}
+                  </div>
                 ))}
                 <div className="nav-sep" />
                 <div className="nav-foot">

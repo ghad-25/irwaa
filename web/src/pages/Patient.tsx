@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ModelFile, PatientDetail, PatientSummary } from '../contract';
-import { loadCohort, loadModel, loadPatient, slugOf, useAsync } from '../data';
+import { loadCohort, loadMetrics, loadModel, loadPatient, slugOf, useAsync } from '../data';
 import { useLang, crtLabel, type Lang } from '../i18n';
 import { DEFAULT_MAP_LOWER, rulesInputFor, shared, useSession } from '../session';
 import { evaluateRules, RULE_DEFS, type CrtObs, type RuleInputValue, type RuleResult, type RulesEvaluation } from '../engine/rules';
@@ -618,6 +618,8 @@ function fmtFeature(x: number | null, unit?: string) {
 function AiPanel({ p, model, h, risk, parity, manual }: { p: PatientDetail; model: ModelFile; h: number; risk: number | null; parity: { n: number; bad: number; max: number }; manual?: boolean }) {
   const { tr, lang } = useLang();
   const thr = model.threshold.value;
+  const [metricsS] = useAsync(loadMetrics, []);
+  const perf = metricsS.status === 'ok' ? metricsS.data : null;
   const pipe = p.model.risk[h];
   const match = risk != null && pipe != null && Math.abs(risk - pipe) < 1e-3;
   const contrib = p.model.contrib[h] ?? null;
@@ -643,6 +645,20 @@ function AiPanel({ p, model, h, risk, parity, manual }: { p: PatientDetail; mode
             <div className="small muted">
               {tr('Alert threshold', 'عتبة التنبيه')} <span className="num">{(thr * 100).toFixed(1)}%</span> — {model.threshold.label}
             </div>
+            {perf && perf.internal.auroc != null && (
+              <div className="small muted perf-caption">
+                {tr('How reliable is this number?', 'ما مدى موثوقية هذا الرقم؟')}{' '}
+                <span className="num" dir="ltr">AUROC {fmtNum(perf.internal.auroc, 2)}</span> {tr('internal', 'داخلي')}
+                {perf.external?.auroc != null && (
+                  <>
+                    {' · '}
+                    <span className="num" dir="ltr">{fmtNum(perf.external.auroc, 2)}</span> {tr('external', 'خارجي')}
+                  </>
+                )}
+                {' · '}
+                {tr('not calibrated locally', 'غير مُعاير محليًا')} · <a href="#model">{tr('Model card', 'بطاقة النموذج')}</a>
+              </div>
+            )}
             {manual ? (
               <div className="row" style={{ marginTop: 8 }}>
                 <span className="chip-ok">

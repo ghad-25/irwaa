@@ -1,13 +1,12 @@
 import { memo, useDeferredValue, useMemo, useState } from 'react';
 import type { Obs, PatientSummary } from '../contract';
-import { loadCohort, loadMetrics, loadModel, loadWard, peekPatient, slugOf, useAsync, type WardFile } from '../data';
+import { loadCohort, loadModel, loadWard, peekPatient, slugOf, useAsync, type WardFile } from '../data';
 import { useLang } from '../i18n';
 import { DEFAULT_MAP_LOWER, rulesInputFor, shared, useSession } from '../session';
 import { evaluateRules, PRIORITY_RANK, type Priority } from '../engine/rules';
 import { ageAtHour, lastObsInWindow } from '../engine/time';
 import { agoText, fmtNee, fmtNum } from '../engine/format';
 import { Card, ErrorBox, Icon, Loading, NR, PriorityBadge, Spark } from '../ui/components';
-import { PressureCostBanner } from '../ui/evidence';
 import { useManualPatients } from '../manual/store';
 import { manualDetail } from '../manual/useManual';
 import { ManualBadge } from '../ui/ManualBits';
@@ -52,7 +51,6 @@ export default function Ward() {
   const [cohortS, retry] = useAsync(loadCohort, []);
   const [modelS] = useAsync(loadModel, []);
   const [wardS, retryW] = useAsync(loadWard, []);
-  const [metricsS] = useAsync(loadMetrics, []);
   const [offset, setOffsetState] = useState(shared.wardOffset);
   const setOffset = (v: number) => {
     shared.wardOffset = v;
@@ -180,7 +178,6 @@ export default function Ward() {
         </Card>
       )}
 
-      {metricsS.status === 'ok' && metricsS.data.evidence?.pressureCost && <PressureCostBanner pc={metricsS.data.evidence.pressureCost} />}
 
       {cohort && DEMO_IDS.some((id) => cohort.patients.some((p) => p.id === id)) && (
         <div className="row" style={{ marginBottom: 12 }}>
