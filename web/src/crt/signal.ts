@@ -1,5 +1,5 @@
 /**
- * PerfusionGuard AI - capillary refill time (CRT) signal processing.
+ * Irwaa (إرواء) - capillary refill time (CRT) signal processing.
  *
  * Pure, dependency-free functions. No DOM access here, so everything can be
  * unit-tested on synthetic curves (see signal.test.ts).

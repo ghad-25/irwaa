@@ -6,8 +6,8 @@ export function ResearchFooter() {
   return (
     <footer className="research-footer" role="contentinfo">
       {tr(
-        'PerfusionGuard AI is a research prototype. It is not a medical device and must not be used for clinical decisions. It never recommends treatment.',
-        'PerfusionGuard AI نموذج بحثي أولي. ليس جهازًا طبيًا ولا يجوز استخدامه لاتخاذ قرارات سريرية. ولا يوصي بأي علاج.',
+        'Irwaa is a research prototype. It is not a medical device and must not be used for clinical decisions. It never recommends treatment.',
+        'إرواء نموذج بحثي أولي. ليس جهازًا طبيًا ولا يجوز استخدامه لاتخاذ قرارات سريرية. ولا يوصي بأي علاج.',
       )}
     </footer>
   );

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce every number in the PerfusionGuard platform from the two open PhysioNet demo ZIPs.
+# Reproduce every number in the Irwaa platform from the two open PhysioNet demo ZIPs.
 # Expects the unzipped data in <repo>/data/eicu/... and <repo>/data/miiv/... (see README.md).
 set -euo pipefail
 cd "$(dirname "$0")"

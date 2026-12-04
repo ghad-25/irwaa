@@ -1,6 +1,6 @@
 # CRT tool: capillary refill time from a fingertip video
 
-Part of the PerfusionGuard AI hackathon prototype. **For research only. This is not a medical device and it has not been clinically validated.** Smartphone CRT measurement is still being studied elsewhere, for example the registered studies *Capillary Refill Time Measurement Utilizing Mobile Application in Children* (ClinicalTrials.gov NCT05472116) and *Smartphone Application for Automated Measurement of Capillary Refill Time* (NCT07473869). A number from this tool should prompt a bedside check. It does not replace one.
+Part of the Irwaa (إرواء) hackathon prototype. **For research only. This is not a medical device and it has not been clinically validated.** Smartphone CRT measurement is still being studied elsewhere, for example the registered studies *Capillary Refill Time Measurement Utilizing Mobile Application in Children* (ClinicalTrials.gov NCT05472116) and *Smartphone Application for Automated Measurement of Capillary Refill Time* (NCT07473869). A number from this tool should prompt a bedside check. It does not replace one.
 
 ## Files
 

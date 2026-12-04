@@ -243,8 +243,8 @@ export default function Method() {
         <div className="card-b prose">
           <p>
             {tr(
-              'PerfusionGuard AI was built for the Health Innovation Hackathon in Riyadh by a multidisciplinary team. The goal: help tele-ICU clinicians spot patients whose blood pressure looks acceptable only because vasopressor support keeps rising while perfusion worsens — and prioritise them for bedside reassessment.',
-              'طُوِّر PerfusionGuard AI لهاكاثون الابتكار الصحي في الرياض من قِبل فريق متعدد التخصصات. الهدف: مساعدة أطباء العناية المركزة عن بُعد على اكتشاف المرضى الذين يبدو ضغط دمهم مقبولًا فقط لأن دعم الرافعات الوعائية يزداد باستمرار بينما تتدهور التروية — وإعطاؤهم الأولوية لإعادة التقييم بجانب السرير.',
+              'Irwaa was built for the Health Innovation Hackathon in Riyadh by a multidisciplinary team. The goal: help tele-ICU clinicians spot patients whose blood pressure looks acceptable only because vasopressor support keeps rising while perfusion worsens — and prioritise them for bedside reassessment.',
+              'طُوِّرت منصة إرواء لهاكاثون الابتكار الصحي في الرياض من قِبل فريق متعدد التخصصات. الهدف: مساعدة أطباء العناية المركزة عن بُعد على اكتشاف المرضى الذين يبدو ضغط دمهم مقبولًا فقط لأن دعم الرافعات الوعائية يزداد باستمرار بينما تتدهور التروية — وإعطاؤهم الأولوية لإعادة التقييم بجانب السرير.',
             )}
           </p>
         </div>

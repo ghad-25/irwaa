@@ -1,5 +1,5 @@
 /**
- * PerfusionGuard transparent rules engine — TypeScript implementation of contract/RULES.md (v1).
+ * Irwaa transparent rules engine — TypeScript implementation of contract/RULES.md (v1).
  * Evaluated at the END of hourly bin h using only data with time < h+1.
  * There is NO upper MAP bound in any rule.
  * A rule whose inputs are missing is "not_evaluable" — never "not_met".

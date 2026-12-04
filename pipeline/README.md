@@ -1,4 +1,4 @@
-# PerfusionGuard AI — data & model pipeline
+# Irwaa (إرواء) — data & model pipeline
 
 Everything shown in the platform is computed by these scripts from two open, de-identified PhysioNet datasets
 (Open Data Commons Open Database License v1.0):

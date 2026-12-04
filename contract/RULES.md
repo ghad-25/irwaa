@@ -1,4 +1,4 @@
-# PerfusionGuard transparent rules engine — reference specification (v1)
+# Irwaa transparent rules engine — reference specification (v1)
 
 Implemented twice and parity-tested: Python (`pipeline/rules.py`, reference) and TypeScript (`web/src/engine/rules.ts`).
 Evaluated at the END of hourly bin `h`, using only data with time < h+1 (never the future).

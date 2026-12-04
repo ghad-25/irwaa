@@ -648,7 +648,7 @@ function ImportExport({ draft, isNew, onImport }: { draft: ManualPatient; isNew:
   const exported = useMemo(() => exportPatientJson(draft), [draft]);
   const doImport = (t: string) => {
     const r = importPatientJson(t);
-    if (!r.ok) return setMsg({ ok: false, t: r.error === 'json' ? tr('Not valid JSON.', 'ليس JSON صالحًا.') : tr('Not a PerfusionGuard manual patient file.', 'ليس ملف مريض يدوي من PerfusionGuard.') });
+    if (!r.ok) return setMsg({ ok: false, t: r.error === 'json' ? tr('Not valid JSON.', 'ليس JSON صالحًا.') : tr('Not an Irwaa manual patient file.', 'ليس ملف مريض يدوي من إرواء.') });
     let p = r.patient;
     // never overwrite another stored patient silently: a colliding id becomes a copy
     if (manualStore.get(p.id) && p.id !== draft.id) p = { ...p, id: newManualId() };

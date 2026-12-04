@@ -99,13 +99,13 @@ export default function App() {
       <SessionContext.Provider value={session}>
         <div className="app">
           <header className="topbar">
-            <a className="brand" href="#ward" aria-label="PerfusionGuard AI">
+            <a className="brand" href="#ward" aria-label={tr('Irwaa', 'إرواء')}>
               <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden>
                 <rect width="32" height="32" rx="7" fill="rgba(255,255,255,0.08)" />
                 <path d="M4 17h6l3-7 5 13 3-6h7" fill="none" stroke="#3cc0c2" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <span>
-                PerfusionGuard AI
+                {tr('Irwaa', 'إرواء')}
                 <small>{tr('Vasopressor-dependent shock · Tele-ICU', 'الصدمة المعتمدة على الرافعات الوعائية · العناية المركزة عن بُعد')}</small>
               </span>
             </a>

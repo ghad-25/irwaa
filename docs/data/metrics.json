@@ -1,8 +1,8 @@
 {
  "baselines": [
   {
-   "name": "LightGBM (PerfusionGuard model)",
-   "nameAr": "نموذج PerfusionGuard (LightGBM)",
+   "name": "LightGBM (Irwaa model)",
+   "nameAr": "نموذج إرواء (LightGBM)",
    "internal": {
     "auroc": 0.658,
     "aurocCI": [

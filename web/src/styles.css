@@ -1,4 +1,4 @@
-/* PerfusionGuard AI — clinical UI. Light/dark via light-dark(); viewer may set html[data-theme]. */
+/* Irwaa (إرواء) — clinical UI. Light/dark via light-dark(); viewer may set html[data-theme]. */
 :root {
   color-scheme: light dark;
   --font: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;

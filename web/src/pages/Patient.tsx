@@ -258,7 +258,7 @@ function PatientView({ p, model, manual }: { p: PatientDetail; model: ModelFile;
         <RulesPanel p={p} ev={ev} h={h} mapLower={mapLower} setMapLower={setMapLower} onCrt={() => setCrtOpen(true)} bedside={bedside} />
         <div className="stack">
           <AiPanel p={p} model={model} h={h} risk={risk} parity={parity} manual={isManual} />
-          <Card title={tr('Handover summary', 'ملخص التسليم')} actions={<CopyButton text={[tr(`PerfusionGuard AI — ${name} — ICU hour ${h} (research prototype, not a medical device)`, `PerfusionGuard AI — ${name} — الساعة ${h} (نموذج بحثي، ليس جهازًا طبيًا)`), ...handover].join('\n')} />}>
+          <Card title={tr('Handover summary', 'ملخص التسليم')} actions={<CopyButton text={[tr(`Irwaa — ${name} — ICU hour ${h} (research prototype, not a medical device)`, `إرواء — ${name} — الساعة ${h} (نموذج بحثي، ليس جهازًا طبيًا)`), ...handover].join('\n')} />}>
             <div className="card-b">
               <ol className="handover">
                 {handover.map((s, i) => (

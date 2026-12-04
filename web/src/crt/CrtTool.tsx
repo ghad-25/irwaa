@@ -1,5 +1,5 @@
 /**
- * PerfusionGuard AI - Capillary refill time (CRT) tool.
+ * Irwaa (إرواء) - Capillary refill time (CRT) tool.
  *
  * Two modes:
  *  - Video: the clinician records (or picks) a short fingertip video, the

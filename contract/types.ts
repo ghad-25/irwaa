@@ -1,5 +1,5 @@
 /**
- * PerfusionGuard AI — data contract between the Python pipeline and the web platform.
+ * Irwaa (إرواء) — data contract between the Python pipeline and the web platform.
  * All files are static JSON served from /data (relative path "./data/...").
  * Time unit everywhere: hours since ICU admission (integer hour bins, bin h = [h, h+1)).
  * Missing value = null (NEVER 0). The UI must render null as "Not recorded".

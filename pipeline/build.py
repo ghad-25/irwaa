@@ -312,7 +312,7 @@ mk_est = dfE.sid.isin(est_ids).values
 def auc_ci(y, p, g):
     return dict(auroc=round(float(roc_auc_score(y, p)), 3), aurocCI=boot_ci(y, p, g, roc_auc_score), nHours=int(len(y)), nPatients=int(len(np.unique(g))))
 baselines = [
-    dict(name='LightGBM (PerfusionGuard model)', nameAr='نموذج PerfusionGuard (LightGBM)', internal=auc_ci(yE, oof, gE), external=auc_ci(yM, predM, dfM.sid.values)),
+    dict(name='LightGBM (Irwaa model)', nameAr='نموذج إرواء (LightGBM)', internal=auc_ci(yE, oof, gE), external=auc_ci(yM, predM, dfM.sid.values)),
     dict(name='Logistic regression, same features', nameAr='انحدار لوجستي بنفس الميزات', internal=auc_ci(yE, oof_lr, gE), external=auc_ci(yM, pred_lrM, dfM.sid.values)),
     dict(name='Current vasopressor dose (NEE) alone', nameAr='جرعة الرافعات الحالية (NEE) وحدها', internal=auc_ci(yE, XE[:, nee_i], gE), external=auc_ci(yM, XM[:, nee_i], dfM.sid.values)),
     dict(name='Transparent rules (severity score)', nameAr='القواعد الشفافة (مجموع الشدة)', internal=auc_ci(yE, rScoreE, gE), external=auc_ci(yM, rScoreM, dfM.sid.values)),

@@ -1,4 +1,6 @@
-# PerfusionGuard AI — project context for Claude Code
+# Irwaa (إرواء) — project context for Claude Code
+
+The product name is **Irwaa** (Arabic: **إرواء**), matching the team presentation. It was previously called PerfusionGuard AI; the manual-patient export format id `perfusionguard.manualPatient.v1` and the localStorage key `pg.manualPatients.v1` keep the old name for compatibility.
 
 Talk to the user (Aleen, technical lead) in Arabic. Code, comments and commit messages stay in English.
 
@@ -9,8 +11,8 @@ it never recommends treatment. Everything runs on real open data (PhysioNet, ODb
 - eICU-CRD Demo 2.0.1: 229 vasopressor stays, 97 hospitals. Training plus 5-fold CV grouped by hospital.
 - MIMIC-IV Demo 2.2: 48 stays. External test only. Never used for training, tuning or threshold choice.
 
-Public site (GitHub Pages, served from `docs/` on main): https://ghad-25.github.io/perfusionguard-ai/
-Repository: https://github.com/ghad-25/perfusionguard-ai
+Public site (GitHub Pages, served from `docs/` on main): https://ghad-25.github.io/irwaa/
+Repository: https://github.com/ghad-25/irwaa
 claude.ai artifact version (has the AI note): https://claude.ai/artifact/8gbLr39uH6m3M7NaZJu5VW
 After changing the web app: `npm run build` in `web/`, then replace `docs/` with `web/dist/` (keep `docs/.nojekyll`).
 
